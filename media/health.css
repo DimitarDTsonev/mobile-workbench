@@ -1,0 +1,17 @@
+#healthPanel { font-size:13px; display:grid; min-width:0; gap:10px; padding:14px 16px; border:1px solid var(--edge);
+  background:var(--panel); border-radius:14px; margin-top:12px; }
+#healthPanel:empty { display:none; }
+#healthPanel button { min-height:30px; padding:5px 10px; font-size:12px; }
+#healthPanel small { display:block; font-size:12px; margin-top:3px; }
+#healthPanel summary { cursor:pointer; padding-block:4px; color:var(--green); font-size:12px; font-weight:600; }
+#healthPanel summary:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+#healthPanel details { border-top:1px solid var(--edge); padding-top:7px; }
+#healthPanel details .row { margin-top:8px; }
+.health-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.health-row > div,.health-isolated small { flex:1 1 190px; overflow-wrap:anywhere; }
+.health-result .health-row,.health-isolated { border-top:1px solid var(--edge); padding-block:9px; }
+.health-result span { font-size:12px; padding-left:10px; font-family:var(--mono); }
+.health-issue b { color:var(--vscode-editorWarning-foreground, var(--text)); }
+.health-note b { color:var(--green); }
+.health-ok b { color:var(--ok); }
+@media (max-width:530px) { #healthPanel { padding:12px; } .health-row > div { flex-basis:160px; } }

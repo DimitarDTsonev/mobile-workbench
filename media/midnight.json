@@ -1,0 +1,32 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Mobile Workbench · Midnight",
+  "type": "dark",
+  "semanticHighlighting": true,
+  "colors": {
+    "foreground": "#dfe4f4", "focusBorder": "#9782f5", "descriptionForeground": "#a2aabf",
+    "editor.background": "#10121b", "editor.foreground": "#e6e9fa",
+    "editor.lineHighlightBackground": "#191d2c", "editor.selectionBackground": "#44406f",
+    "editorCursor.foreground": "#b3a5ff", "editorLineNumber.foreground": "#626b8a",
+    "editorLineNumber.activeForeground": "#b5bdf9", "editorIndentGuide.background1": "#252a3d",
+    "editorGroupHeader.tabsBackground": "#0d0f18", "editorGroup.border": "#2a2e42",
+    "activityBar.background": "#0d0f18", "activityBar.activeBorder": "#b5a2ff",
+    "activityBar.foreground": "#d5ceff", "activityBarBadge.background": "#7355ce",
+    "sideBar.background": "#131621", "sideBarSectionHeader.background": "#191c2b",
+    "panel.background": "#10121b", "panel.border": "#2a2e42", "terminal.background": "#10121b",
+    "tab.activeBackground": "#10121b", "tab.inactiveBackground": "#131621", "tab.activeBorderTop": "#9685ff",
+    "titleBar.activeBackground": "#0d0f18", "statusBar.background": "#1b1e30", "statusBar.noFolderBackground": "#1b1e30",
+    "list.activeSelectionBackground": "#363453", "list.hoverBackground": "#222639",
+    "button.background": "#7259cd", "button.hoverBackground": "#856ada",
+    "input.background": "#191c2b", "dropdown.background": "#191c2b", "badge.background": "#6750c1"
+  },
+  "tokenColors": [
+    {"scope": ["comment"], "settings": {"foreground": "#8793ae", "fontStyle": "italic"}},
+    {"scope": ["keyword","storage.type","storage.modifier"], "settings": {"foreground": "#c5a1ff"}},
+    {"scope": ["entity.name.type","support.type","entity.name.class"], "settings": {"foreground": "#79e4cd"}},
+    {"scope": ["entity.name.function","support.function"], "settings": {"foreground": "#8bbfff"}},
+    {"scope": ["string","string.quoted"], "settings": {"foreground": "#c2e69d"}},
+    {"scope": ["constant.numeric","constant.language"], "settings": {"foreground": "#ffb48e"}},
+    {"scope": ["entity.other.attribute-name","meta.annotation"], "settings": {"foreground": "#ffcb81"}}
+  ]
+}

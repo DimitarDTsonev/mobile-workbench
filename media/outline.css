@@ -1,0 +1,47 @@
+/* Native-layout sketch. Keep all styles local to the device frame. */
+.mw-native {
+  width: 100%; height: 100%; overflow: hidden; border-radius: 36px;
+  container: native-screen / size; display: flex; flex-direction: column;
+  font: 400 16px/1.22 Roboto, "Segoe UI", system-ui, sans-serif;
+  text-align: left; letter-spacing: normal; color-scheme: normal;
+}
+.mw-native[data-platform="swiftui"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+}
+.mw-native * { box-sizing: border-box; min-width: 0; }
+.mw-native .mw-page, .mw-native .mw-column, .mw-native .mw-row {
+  display: flex; flex-direction: column; flex: 0 0 auto; align-items: stretch;
+}
+.mw-native .mw-page { flex: 1 1 0; min-height: 0; overflow: auto; scrollbar-width: none; }
+.mw-native .mw-column, .mw-native .mw-row { width: 100%; }
+.mw-native .mw-row { flex-direction: row; align-items: center; }
+.mw-native .mw-row > .mw-column { width: auto; }
+.mw-native[data-platform="swiftui"] .mw-column { align-items: center; }
+.mw-native .mw-text { display: block; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mw-native .mw-column > .mw-text { flex-shrink: 0; }
+.mw-native .mw-complete { text-decoration: line-through; opacity: .6; }
+.mw-native .mw-spacer { flex-shrink: 0; }
+.mw-native .mw-divider { width: 100%; height: 1px; background-color: currentColor; opacity: .22; }
+.mw-native .mw-image { display: grid; place-items: center; font-size: 32px; }
+.mw-native .mw-field { min-height: 42px; padding: 12px 14px; background: #9198a126; border-radius: 10px; }
+.mw-native .mw-button {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  background: #3264df; color: white; border-radius: 40px; min-height: 46px; padding: 8px 18px;
+  font-size: 16px; font-weight: 600; width: 100%;
+}
+.mw-native[data-platform="swiftui"] .mw-button { border-radius: 14px; }
+.mw-native .mw-button.mw-plain { font-weight: inherit; background: none; color: inherit; min-height: 0; padding: 0; }
+.mw-native .mw-button > .mw-text { display: flex; align-items: center; justify-content: center; }
+.mw-native .mw-checkbox { position: relative; display: inline-flex; align-items: center; column-gap: .5em; flex: none; }
+.mw-native .mw-checkbox::before { content: ''; width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 50%; box-sizing: border-box; }
+.mw-native[data-platform="compose"] .mw-checkbox::before { border-radius: 5px; }
+.mw-native .mw-checkbox[data-checked="true"]::before { background: currentColor; }
+.mw-native .mw-checkbox[data-checked="true"]::after {
+  content: ''; width: 5px; height: 10px; border: solid #131821; border-width: 0 2px 2px 0;
+  position: absolute; left: 8px; top: 4px; transform: rotate(45deg);
+}
+.mw-native [role="button"] { cursor: pointer; user-select: none; }
+.mw-native [role="button"]:active { opacity: .8; }
+.mw-native [role="button"]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.mw-native .mw-empty { margin: auto; padding: 30px; text-align: center; opacity: .65; }

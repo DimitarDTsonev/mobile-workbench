@@ -1,0 +1,69 @@
+#swiftRun { flex: none; min-height: 31px; padding: 4px 9px; gap: 5px; font-size: 12px; }
+#swiftRun.running { color: var(--ok); }
+#swiftRun.running svg path { d: path("M6 6h12v12H6z"); fill: currentColor; }
+#swiftError {
+  margin: 6px 12px 0; padding: 7px 10px; font-size: 12px; line-height: 1.4;
+  background: var(--surface); border: 1px solid var(--edge); border-left: 3px solid #ee806b;
+  max-width: min(530px, 94%); max-height: 25%; overflow: auto; overflow-wrap: anywhere; border-radius: 6px;
+}
+@media (max-width: 610px) {
+  #swiftRun span { display: none; }
+  #swiftRun { padding-inline: 5px; }
+}
+/* The hardware viewport supplies the safe area and clipping. */
+:is(#swiftLive,.compare-live) { border-radius: 0; font-variant-numeric: tabular-nums; }
+:is(#swiftLive,.compare-live) .mw-page, :is(#swiftLive,.compare-live) .mw-scroll {
+  overscroll-behavior: contain; scrollbar-width: none;
+}
+:is(#swiftLive,.compare-live) .mw-scroll {
+  display: flex; flex-direction: column; flex: 1 1 auto;
+  min-height: 0; width: 100%; overflow: auto;
+}
+:is(#swiftLive,.compare-live) .mw-page > :is(.mw-column,.mw-text,.mw-row,.mw-stack):only-child { margin-block: auto; }
+:is(#swiftLive,.compare-live) .mw-page > .mw-text:only-child { align-self: center; }
+:is(#swiftLive,.compare-live) .mw-page > .mw-column:only-child:has(> .mw-spacer) { flex-grow: 1; }
+:is(#swiftLive,.compare-live) .mw-stack { display: grid; width: 100%; place-items: center; }
+:is(#swiftLive,.compare-live) .mw-stack > * { grid-area: 1 / 1; }
+:is(#swiftLive,.compare-live) :is(.mw-column,.mw-row) { gap: 8px; }
+:is(#swiftLive,.compare-live) .mw-row > .mw-button:not(:only-child) { width: auto; flex: 0 1 auto; }
+:is(#swiftLive,.compare-live) .mw-divider { flex: none; }
+:is(#swiftLive,.compare-live) button {
+  border: none; margin: 0; font-family: inherit; line-height: inherit;
+  text-align: inherit; white-space: pre-wrap; overflow-wrap: anywhere;
+  user-select: none; touch-action: manipulation; transition: none;
+}
+:is(#swiftLive,.compare-live) .mw-button.mw-plain { font-size: inherit; }
+:is(#swiftLive,.compare-live) [role=button][aria-disabled=true] { cursor: default; opacity: .4; }
+:is(#swiftLive,.compare-live) button:not(:disabled):active { filter: brightness(.84); }
+:is(#swiftLive,.compare-live) :is(button,input,[role=button]):focus-visible {
+  outline: 3px solid #0984ff; outline-offset: -2px;
+}
+:is(#swiftLive,.compare-live) .mw-back, :is(#swiftLive,.compare-live) .mw-toggle {
+  font: inherit; color: inherit; background: transparent;
+  min-height: 44px; padding: 4px 0; flex-shrink: 0;
+}
+:is(#swiftLive,.compare-live) .mw-back { color: #1683f9; align-self: flex-start; padding-inline: 14px; }
+:is(#swiftLive,.compare-live) .mw-back::before {
+  content: ''; width: 11px; height: 11px; flex: none;
+  border: solid currentColor; border-width: 0 0 2.5px 2.5px;
+  transform: rotate(45deg);
+}
+:is(#swiftLive,.compare-live) .mw-toggle { width: 100%; justify-content: space-between; }
+:is(#swiftLive,.compare-live) .mw-toggle::after {
+  content: ''; flex: none; margin-left: auto;
+  width: 51px; height: 31px; border-radius: 30px;
+  background: radial-gradient(circle at 15.5px 50%, #fff 13px, #0001 13.5px, transparent 14px) #93939b66;
+}
+:is(#swiftLive,.compare-live) .mw-toggle[aria-checked=true]::after {
+  background-color: #34c759; transform: scaleX(-1);
+}
+:is(#swiftLive,.compare-live) input {
+  width: 100%; flex-shrink: 0; margin: 0; font: inherit; color: inherit;
+  border: none; accent-color: #007aff;
+}
+:is(#swiftLive,.compare-live) .mw-field::placeholder { color: currentColor; opacity: .56; }
+:is(#swiftLive,.compare-live) .mw-slider { cursor: pointer; background: transparent; padding: 0; }
+
+:is(#swiftLive,.compare-live) .mw-progress { display:grid; gap:4px; width:100%; min-width:0; }
+:is(#swiftLive,.compare-live) progress { width:100%; accent-color:#007aff; height:8px; }
+:is(#swiftLive,.compare-live) .mw-row > button[aria-label] { min-width:42px; }

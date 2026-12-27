@@ -1,0 +1,8 @@
+{
+  "name": "mobile-workbench-check",
+  "publisher": "local-tools",
+  "version": "0.0.1",
+  "private": true,
+  "engines": { "vscode": "^1.90.0" },
+  "main": "./test.js"
+}

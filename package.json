@@ -1,0 +1,422 @@
+{
+  "name": "mobile-workbench",
+  "displayName": "Mobile Workbench",
+  "publisher": "DimitarTsonev",
+  "version": "1.2.0",
+  "preview": true,
+  "pricing": "Free",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "DimitarDTsonev",
+  "homepage": "https://github.com/DimitarDTsonev/mobile-workbench#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DimitarDTsonev/mobile-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DimitarDTsonev/mobile-workbench/issues"
+  },
+  "galleryBanner": {
+    "color": "#171A2B",
+    "theme": "dark"
+  },
+  "icon": "media/icon.png",
+  "description": "Preview SwiftUI, Jetpack Compose and Flutter layouts in VS Code. Compare phone sizes, try SwiftUI on Windows and test on iPhone or Android.",
+  "keywords": [
+    "mobile development",
+    "mobile preview",
+    "SwiftUI",
+    "iOS",
+    "iPhone",
+    "Android",
+    "Jetpack Compose",
+    "Kotlin",
+    "Flutter",
+    "Dart",
+    "device testing",
+    "responsive design"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Testing",
+    "Visualization",
+    "Themes"
+  ],
+  "main": "./src/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\" scripts/ci.test.js",
+    "package:marketplace": "node scripts/marketplace.js"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "adm-zip": "0.5.16"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Mobile Workbench · Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./media/midnight.json"
+      },
+      {
+        "label": "Mobile Workbench · Nordic",
+        "uiTheme": "vs-dark",
+        "path": "./media/nordic.json"
+      },
+      {
+        "label": "Mobile Workbench · Cloud",
+        "uiTheme": "vs",
+        "path": "./media/cloud.json"
+      },
+      {
+        "label": "Mobile Workbench · Linen",
+        "uiTheme": "vs",
+        "path": "./media/linen.json"
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "workbenchCompiler",
+        "owner": "workbenchCompiler",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.+\\.(?:swift|dart|kt|java)):(\\d+):(\\d+):\\s+(error|warning|Error|Warning):\\s+(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      },
+      {
+        "name": "workbenchKotlin",
+        "owner": "workbenchKotlin",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(?:e|w):\\s+(?:file:/{2,3})?(.+\\.kt):(\\d+):(\\d+)\\s+(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "mobileWorkbench.compare",
+        "category": "Mobile Workbench",
+        "title": "%compare%"
+      },
+      {
+        "command": "mobileWorkbench.release",
+        "category": "Mobile Workbench",
+        "title": "%release%"
+      },
+      {
+        "command": "mobileWorkbench.stopLogs",
+        "category": "Mobile Workbench",
+        "title": "%stopLogs%"
+      },
+      {
+        "command": "mobileWorkbench.open",
+        "category": "Mobile Workbench",
+        "title": "%open%"
+      },
+      {
+        "command": "mobileWorkbench.devices",
+        "category": "Mobile Workbench",
+        "title": "%devices%"
+      },
+      {
+        "command": "mobileWorkbench.projects",
+        "category": "Mobile Workbench",
+        "title": "%projects%"
+      },
+      {
+        "command": "mobileWorkbench.tools",
+        "category": "Mobile Workbench",
+        "title": "%tools%"
+      },
+      {
+        "command": "mobileWorkbench.new",
+        "category": "Mobile Workbench",
+        "title": "%new%",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "mobileWorkbench.previewFile",
+        "category": "Mobile Workbench",
+        "title": "%previewFile%",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "mobileWorkbench.run",
+        "category": "Mobile Workbench",
+        "title": "%run%",
+        "icon": "$(run)"
+      },
+      {
+        "command": "mobileWorkbench.runSwiftLocal",
+        "category": "Mobile Workbench",
+        "title": "%runSwiftLocal%",
+        "icon": "$(play)"
+      },
+      {
+        "command": "mobileWorkbench.stop",
+        "category": "Mobile Workbench",
+        "title": "%stop%"
+      },
+      {
+        "command": "mobileWorkbench.setup",
+        "category": "Mobile Workbench",
+        "title": "%setup%"
+      },
+      {
+        "command": "mobileWorkbench.language",
+        "category": "Mobile Workbench",
+        "title": "%language%"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mobileWorkbench",
+          "title": "Mobile Workbench",
+          "icon": "media/mobile.svg"
+        }
+      ]
+    },
+    "views": {
+      "mobileWorkbench": [
+        {
+          "id": "mobileWorkbench.start",
+          "name": "Mobile Workbench"
+        }
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mobileWorkbench.runSwiftLocal",
+          "when": "resourceScheme == file && resourceExtname == .swift",
+          "group": "navigation@9"
+        },
+        {
+          "command": "mobileWorkbench.previewFile",
+          "when": "resourceScheme == file && resourceExtname =~ /^(\\.swift|\\.kt|\\.dart)$/",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Mobile Workbench",
+      "properties": {
+        "mobileWorkbench.highlight": {
+          "type": "string",
+          "enum": [
+            "adaptive",
+            "vivid",
+            "off"
+          ],
+          "enumDescriptions": [
+            "%highlight.adaptive%",
+            "%highlight.vivid%",
+            "%highlight.off%"
+          ],
+          "default": "adaptive",
+          "description": "%highlighter%"
+        },
+        "mobileWorkbench.device": {
+          "type": "string",
+          "default": "iPhone 16 Pro",
+          "description": "%preferredDevice%",
+          "enum": [
+            "iPhone 18 Pro Max",
+            "iPhone 18 Pro",
+            "iPhone 17 Pro Max",
+            "iPhone 17 Pro",
+            "iPhone 17",
+            "iPhone 17e",
+            "iPhone Air",
+            "iPhone 16 Pro Max",
+            "iPhone 16 Pro",
+            "iPhone 16 Plus",
+            "iPhone 16",
+            "iPhone 16e",
+            "iPhone 15 Pro Max",
+            "iPhone 15 Pro",
+            "iPhone 15 Plus",
+            "iPhone 15",
+            "iPhone 14 Pro Max",
+            "iPhone 14 Pro",
+            "iPhone 14 Plus",
+            "iPhone 14",
+            "iPhone 13 Pro Max",
+            "iPhone 13 Pro",
+            "iPhone 13",
+            "iPhone 13 mini",
+            "iPhone 12",
+            "iPhone 11",
+            "iPhone SE (3)",
+            "iPad mini (6)",
+            "Galaxy S26 Ultra",
+            "Galaxy S26+",
+            "Galaxy S26",
+            "Galaxy S25 Ultra",
+            "Galaxy S25+",
+            "Galaxy S25",
+            "Galaxy S25 Edge",
+            "Galaxy S25 FE",
+            "Galaxy S24 Ultra",
+            "Galaxy S24+",
+            "Galaxy S24",
+            "Galaxy S24 FE",
+            "Galaxy S23 Ultra",
+            "Galaxy S23+",
+            "Galaxy S23",
+            "Galaxy S23 FE",
+            "Galaxy S22",
+            "Galaxy A57 5G",
+            "Galaxy A56 5G",
+            "Galaxy A55 5G",
+            "Galaxy A54 5G",
+            "Galaxy A37 5G",
+            "Galaxy A36 5G",
+            "Galaxy A35 5G",
+            "Galaxy A34 5G",
+            "Galaxy A27 5G",
+            "Galaxy A26 5G",
+            "Galaxy A25 5G",
+            "Galaxy A20e",
+            "Galaxy A17 5G",
+            "Galaxy A16 5G",
+            "Galaxy A16",
+            "Galaxy A15 5G",
+            "Galaxy A15",
+            "Galaxy A14",
+            "Galaxy A07",
+            "Galaxy A06",
+            "Galaxy A05s",
+            "Galaxy Z Flip7",
+            "Galaxy Z Flip6",
+            "Galaxy Z Fold7 · Cover",
+            "Galaxy Z Fold7 · Open",
+            "Galaxy Z Fold6 · Cover",
+            "Galaxy Z Fold6 · Open",
+            "Xiaomi 17",
+            "Xiaomi 15T Pro",
+            "Xiaomi 15T",
+            "Xiaomi 15",
+            "Xiaomi 14T Pro",
+            "Xiaomi 14T",
+            "Xiaomi 14",
+            "Redmi Note 15 Pro+ 5G",
+            "Redmi Note 15 Pro 5G",
+            "Redmi Note 15 5G",
+            "Redmi Note 14 Pro+ 5G",
+            "Redmi Note 14 Pro 5G",
+            "Redmi Note 14 Pro",
+            "Redmi Note 14 5G",
+            "Redmi Note 14",
+            "Redmi Note 13 Pro+ 5G",
+            "Redmi Note 13 Pro 5G",
+            "Redmi Note 13 Pro",
+            "Redmi Note 13",
+            "Redmi 15",
+            "Redmi 15C",
+            "Redmi 14C",
+            "Redmi 13",
+            "Redmi 13C",
+            "Redmi A7 Pro",
+            "Redmi A5",
+            "Redmi A3",
+            "POCO X7 Pro",
+            "POCO X6 Pro",
+            "HONOR Magic8 Pro",
+            "HONOR Magic8 Lite 5G",
+            "HONOR Magic7 Pro",
+            "HONOR Magic7 Lite",
+            "HONOR Magic6 Pro",
+            "HONOR Magic6 Lite",
+            "HONOR 400 Pro",
+            "HONOR 400",
+            "HONOR 400 Lite",
+            "HONOR 200 Pro",
+            "HONOR 200",
+            "HONOR 200 Lite",
+            "HONOR 90",
+            "HONOR X8b",
+            "HONOR X7c",
+            "HONOR X6b",
+            "Edge 60 Pro",
+            "Edge 60 Fusion",
+            "Edge 50 Fusion",
+            "Edge 50 Neo",
+            "Moto G86 5G",
+            "Moto G85 5G",
+            "Moto G84 5G",
+            "Moto G75 5G",
+            "Moto G55 5G",
+            "Moto G54 5G",
+            "Moto G34 5G",
+            "Moto G15",
+            "Pixel 10 Pro XL",
+            "Pixel 10 Pro",
+            "Pixel 10",
+            "Pixel 9 Pro XL",
+            "Pixel 9 Pro",
+            "Pixel 9",
+            "Pixel 9a",
+            "Pixel 8 Pro",
+            "Pixel 8",
+            "Pixel 8a",
+            "Pixel 7",
+            "Huawei Pura 80 Pro",
+            "Huawei Pura 70 Pro",
+            "Huawei nova 12 SE",
+            "OPPO Reno13 F 5G",
+            "OPPO A5 Pro 5G",
+            "OPPO A40",
+            "realme 14 Pro+",
+            "realme C75",
+            "realme C67",
+            "Infinix Note 40 Pro",
+            "CMF Phone 1 5G"
+          ]
+        },
+        "mobileWorkbench.language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "bg"
+          ],
+          "enumDescriptions": [
+            "English",
+            "Български"
+          ],
+          "default": "en",
+          "scope": "application",
+          "description": "%interfaceLanguage%"
+        }
+      }
+    }
+  }
+}

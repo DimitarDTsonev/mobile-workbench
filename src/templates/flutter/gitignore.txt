@@ -1,0 +1,10 @@
+.dart_tool/
+.packages
+.flutter-plugins*
+.idea/
+build/
+*.iml
+*.jks
+*.keystore
+*.p12
+*.mobileprovision

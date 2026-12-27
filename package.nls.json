@@ -1,0 +1,22 @@
+{
+  "compare": "Compare devices",
+  "release": "Release manager",
+  "stopLogs": "Stop live Logcat",
+  "open": "Open",
+  "devices": "Devices",
+  "projects": "Projects",
+  "tools": "Tools",
+  "new": "Create a mobile app",
+  "previewFile": "Preview active screen",
+  "run": "Run app",
+  "runSwiftLocal": "Run SwiftUI locally (subset)",
+  "stop": "Stop phone sharing",
+  "setup": "Set up environment",
+  "language": "Change language",
+  "highlighter": "Extra highlighting for the active Swift, Kotlin or Dart screen.",
+  "highlight.adaptive": "Highlight UI elements",
+  "highlight.vivid": "Highlight UI, keywords, values and literals",
+  "highlight.off": "Use installed language support only",
+  "interfaceLanguage": "Language of the studio and Mobile Workbench prompts.",
+  "preferredDevice": "Initial model name from the Studio device picker. An unknown name uses the default model."
+}

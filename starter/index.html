@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Trails</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bookmark" viewBox="0 0 24 24">
+      <path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.7"/>
+    </symbol>
+    <symbol id="trail" viewBox="0 0 24 24">
+      <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/>
+      <path d="M7.5 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.5"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>
+    </symbol>
+    <symbol id="level" viewBox="0 0 24 24">
+      <path d="M5 20v-5m7 5V9m7 11V4" stroke-width="3"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="cross" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M6 18 18 6"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="brand">
+      <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="12" fill="#133b35"/>
+        <circle cx="24" cy="11" r="3.5" fill="#d7f694"/>
+        <path d="m6 25 8-14 8 14m-3-5 3-4 7 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Trails
+    </div>
+    <button id="saved" class="pill" aria-pressed="false">
+      <svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg>
+      Saved
+    </button>
+  </header>
+  <main>
+    <h1>Where to today?</h1>
+    <div id="filters" role="group" aria-label="Difficulty">
+      <button class="pill" aria-pressed="true">All</button>
+      <button class="pill" aria-pressed="false">Easy</button>
+      <button class="pill" aria-pressed="false">Moderate</button>
+      <button class="pill" aria-pressed="false">Hard</button>
+    </div>
+    <section id="routes" aria-label="Trails" aria-live="polite"></section>
+  </main>
+  <dialog aria-labelledby="route-name"></dialog>
+</body>
+</html>

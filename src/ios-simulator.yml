@@ -1,0 +1,55 @@
+name: SwiftUI simulator screenshot
+on:
+  workflow_dispatch:
+    inputs:
+      scheme:
+        description: Xcode scheme
+        default: Focus
+        required: true
+      model:
+        description: Preferred iPhone model installed on the runner
+        default: iPhone 16 Pro
+        required: true
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and launch in iOS Simulator
+        env:
+          SCHEME: ${{ inputs.scheme }}
+          MODEL: ${{ inputs.model }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          device=$(xcrun simctl list devices available --json | python3 -c '
+          import json, os, sys
+          devices = json.load(sys.stdin)["devices"]
+          phones = [d for version, items in devices.items() if ".iOS-" in version for d in items if d["name"].startswith("iPhone")]
+          if not phones:
+              sys.exit("No iOS runtime installed")
+          print(next((d for d in phones if d["name"] == os.environ["MODEL"]), phones[-1])["udid"])
+          ')
+          xcrun simctl list devices | grep "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcodebuild -scheme "$SCHEME" -destination "platform=iOS Simulator,id=$device" \
+            -configuration Debug -derivedDataPath "$RUNNER_TEMP/BuildCache" build
+          app=$(find "$RUNNER_TEMP/BuildCache/Build/Products/Debug-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)
+          test -d "$app"
+          id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")
+          xcrun simctl install "$device" "$app"
+          xcrun simctl launch "$device" "$id"
+          sleep 5
+          xcrun simctl io "$device" screenshot "$GITHUB_WORKSPACE/ios-preview.png"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios-preview
+          path: ios-preview.png
+          if-no-files-found: error
+          retention-days: 3

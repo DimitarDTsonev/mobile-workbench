@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en" data-channel="{{channel}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-{{nonce}}'; style-src {{source}}; img-src {{source}} data:; frame-src http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none';">
+  <title>Mobile Workbench</title>
+  <link rel="stylesheet" href="{{base}}/style.css">
+  <link rel="stylesheet" href="{{base}}/outline.css">
+  <link rel="stylesheet" href="{{base}}/studio.css">
+  <link rel="stylesheet" href="{{base}}/devices.css">
+  <link rel="stylesheet" href="{{base}}/swift-live.css">
+  <script nonce="{{nonce}}" src="{{base}}/locale.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/devices.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/outline.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/swift-live.js" defer></script>
+  <link rel="stylesheet" href="{{base}}/health.css">
+  <script nonce="{{nonce}}" src="{{base}}/health.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/assistant.js" defer></script>
+  <link rel="stylesheet" href="{{base}}/delivery.css">
+  <script nonce="{{nonce}}" src="{{base}}/delivery.js" defer></script>
+  <link rel="stylesheet" href="{{base}}/release.css">
+  <link rel="stylesheet" href="{{base}}/workspace.css">
+  <script nonce="{{nonce}}" src="{{base}}/release.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/workspace.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="{{base}}/icon.png" alt=""><span>Mobile <b>Workbench</b></span></div>
+    <nav aria-label="Main navigation">
+      <button data-tab="preview" data-icon="phone">Studio</button>
+      <button data-tab="projects" data-icon="folder">Projects</button>
+      <button data-tab="devices" data-icon="qr">Devices</button>
+      <button data-tab="setup" data-icon="sliders">Setup</button>
+      <button data-tab="tools" data-icon="grid">Tools</button>
+      <button data-tab="release" data-icon="upload">Release</button>
+    </nav>
+    <div class="row top-options">
+      <select id="language" title="Studio language" aria-label="Studio language">
+        <option value="en" label="EN">English</option><option value="bg" label="BG">Български</option>
+      </select>
+      <button class="icon" id="customize" title="Appearance and layout" data-icon="settings"></button>
+    </div>
+  </header>
+  <main>
+    <section id="preview" class="view">
+      <div class="studio">
+        <div class="samples" id="samples" hidden>
+          <button data-action="sample" data-key="swiftui"><i></i>SwiftUI</button>
+          <button data-action="sample" data-key="compose"><i></i>Compose</button>
+          <button data-action="sample" data-key="flutter"><i></i>Flutter</button>
+        </div>
+        <div class="toolbar">
+          <div class="group">
+            <button class="icon" id="findDevice" data-action="findDevice" data-icon="search" title="Find a phone"></button>
+            <label class="picker"><select id="device" aria-label="Phone model"></select></label>
+            <button class="icon" id="rotate" data-icon="rotate" title="Rotate device"></button>
+            <button class="icon" id="reload" data-icon="refresh" title="Reload"></button>
+            <button id="swiftRun" class="accent" data-icon="play" title="Run supported SwiftUI code locally" hidden><span>Run locally</span></button>
+            <button class="icon" data-action="browser" data-icon="external" title="Open in browser"></button>
+          </div>
+          <button class="compact" id="drawer" data-icon="sliders" title="Project, setup and appearance">Project</button>
+        </div>
+        <div id="custom" hidden>
+          <input type="number" id="width" aria-label="Width" min="240" max="2048"> ×
+          <input type="number" id="height" aria-label="Height" min="240" max="2048">
+          <button id="apply">Apply</button>
+        </div>
+        <div id="swiftError" role="alert" hidden></div>
+        <div id="benchPanel" hidden></div>
+        <div id="canvas">
+          <div id="sizer" hidden>
+            <div id="frame">
+              <div class="hw-viewport">
+                <iframe id="app" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" title="Interactive web preview"></iframe>
+                <div id="outline" hidden></div>
+                <div id="swiftLive" hidden></div>
+                <img id="capture" draggable="false" alt="Simulator display" hidden>
+              </div>
+            </div>
+          </div>
+          <div id="waiting"><strong>Loading preview…</strong><p>If loading fails, try another project in Projects.</p></div>
+        </div>
+        <div class="measure">
+          <button id="mode" hidden></button>
+          <span id="size"></span><i></i>
+          <select id="zoom" aria-label="Zoom">
+            <option value="0">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option>
+            <option value="1">100%</option><option value="1.25">125%</option>
+          </select>
+        </div>
+        <div class="rail" role="group" aria-label="Workspace shortcuts">
+          <button data-action="workspaceView" data-key="files" data-icon="folder" title="Toggle sidebar"></button>
+          <button id="railEdit" data-action="edit" data-icon="code" title="Open code"></button>
+          <button data-action="workspaceView" data-key="panel" data-icon="terminal" title="Toggle terminal"></button>
+          <button data-action="workspaceView" data-key="chat" data-icon="chat" title="Toggle secondary sidebar"></button>
+          <button data-action="workspaceView" data-key="detach" data-icon="external" title="Move Studio into a new window"></button>
+          <button id="compareOpen" data-icon="compare" title="Compare devices"></button>
+          <button id="benchOpen" data-icon="sliders" title="Workspace and debugger" aria-expanded="false"></button>
+          <button id="railFocus" data-icon="expand" title="Focus on device"></button>
+        </div>
+      </div>
+      <button id="shade" hidden aria-label="Close side panel"></button>
+      <aside>
+        <div class="panel-top">
+          <span class="overline">Workspace</span>
+          <button class="icon compact" id="close" title="Close" data-icon="close"></button>
+        </div>
+        <div class="identity">
+          <div id="projectIcon" class="project-icon"></div>
+          <div><h2 id="name"></h2><div id="path" class="muted"></div></div>
+          <button class="icon" data-tab="projects" title="Switch project" data-icon="select"></button>
+        </div>
+        <div class="segments" id="sections" hidden>
+          <button data-pane="project">Project</button>
+          <button data-pane="runtime">Runtime</button>
+          <button data-pane="style">Style</button>
+        </div>
+        <section id="projectPane">
+          <button id="onboard" data-tab="setup" data-icon="sliders" class="primary wide" hidden>Set up environment</button>
+          <button id="edit" class="primary wide" data-icon="code" data-action="edit"><span>Open code</span></button>
+          <button id="openDevices" class="wide accent" data-tab="devices" data-icon="qr">Test on phone</button>
+          <button id="chooseScreen" class="wide" data-icon="folder" data-action="screen">Change screen</button>
+          <button id="attachNative" class="wide" data-icon="folder">Open project</button>
+          <div id="nativeInfo" hidden>
+            <div class="source" id="source"></div>
+            <div class="nativeActions" id="shortcuts"></div>
+            <div class="notice">
+              <strong id="platformNotice"></strong>
+              <p id="platformDetail"></p>
+              <button id="showSetup" data-icon="sliders" class="link wide">Set up environment</button>
+            </div>
+            <details id="limits"><summary>How this sketch works</summary><p id="limitations"></p></details>
+          </div>
+          <hr>
+          <div class="overline">Development</div>
+          <button class="wide" data-action="terminal" data-icon="terminal">Terminal</button>
+          <div class="row equal" id="agents"></div>
+        </section>
+        <section id="runtimePane" hidden>
+          <label id="scopeRow" class="row glow" hidden><input type="checkbox" id="scopeOnly">Preview only this view and its dependencies</label>
+          <button class="primary wide" data-tab="setup" data-icon="sliders">Setup assistant</button>
+          <div class="panel-top"><span class="overline">Components</span><button class="icon" data-icon="refresh" title="Check again" data-action="refresh"></button></div>
+          <div id="requirements"></div>
+          <button data-tab="tools" class="wide" data-icon="grid">All tools</button>
+          <hr>
+          <div class="overline">Device and project</div>
+          <div id="commands"></div>
+        </section>
+        <section id="stylePane" hidden>
+          <div class="overline">Studio theme</div>
+          <div id="schemes">
+            <button data-scheme="midnight"><i></i>Midnight</button><button data-scheme="nordic"><i></i>Nordic</button>
+            <button data-scheme="cloud"><i></i>Cloud</button><button data-scheme="linen"><i></i>Linen</button>
+          </div>
+          <button class="wide" data-scheme="system">Match VS Code brightness</button>
+          <hr>
+          <div class="overline">Workspace layout</div>
+          <p id="displays"></p>
+          <select id="layout" aria-label="Workspace layout">
+            <option value="auto">Automatic</option><option value="compact">Compact</option><option value="wide">Full workspace</option>
+          </select>
+          <button class="wide" data-action="workspaceView" data-key="arrange">Fit code and phone</button>
+          <button class="wide" data-action="workspaceView" data-key="reset">Equal column widths</button>
+          <button class="wide" data-action="workspaceView" data-key="detach">Move Studio into a new window</button>
+          <hr>
+          <div class="overline">Code highlighting</div>
+          <p>Adjust the active file. Your preference is saved in extension settings.</p>
+          <div class="codeExample"><span>@State</span> <b>var</b> title = <i>"Focus"</i><br><em>Text</em>(title).font(.title)</div>
+          <select id="highlight" aria-label="Highlighting"><option value="adaptive">UI elements</option><option value="vivid">Vivid</option><option value="off">VS Code only</option></select>
+          <hr>
+          <div class="overline">Studio accent</div>
+          <div class="swatches">
+            <button data-hue="violet" aria-label="Violet"></button><button data-hue="cyan" aria-label="Ice blue"></button>
+            <button data-hue="mint" aria-label="Mint"></button><button data-hue="coral" aria-label="Coral"></button>
+          </div>
+          <label class="glow"><input type="checkbox" id="glow"> Glow around device</label>
+          <hr>
+          <div class="overline">VS Code theme</div>
+          <p>Search for Mobile Workbench in the theme picker. This changes the whole editor.</p>
+          <button data-action="theme" class="wide">Choose theme…</button>
+          <button class="wide" data-action="settings" data-icon="settings">Device settings</button>
+        </section>
+        <hr id="webDivider">
+        <div id="phonePanel">
+          <div class="panel-top"><span class="overline">Physical device</span><span class="badge" id="network">Local</span></div>
+          <div id="inactive">
+            <p>Test in Safari while editing the code in VS Code.</p>
+            <button class="wide accent" data-tab="devices" data-icon="phone">Home Screen app</button>
+            <button class="wide" data-action="share" data-icon="qr">Connect phone</button>
+          </div>
+          <div id="sharing" hidden>
+            <img id="qr" alt="QR code for local network preview">
+            <p>Scan with your iPhone on the same Wi-Fi network. Sharing ends after 30 minutes.</p>
+            <div id="address"></div>
+            <div class="row equal">
+              <button data-action="copy" id="copy">Copy</button>
+              <button class="danger" data-action="stop">Stop</button>
+            </div>
+          </div>
+        </div>
+        <div id="expoPanel" hidden>
+          <div class="overline">Expo Go</div>
+          <p>Use the same Expo account in your terminal and on the phone. Scan the QR code in your terminal.</p>
+          <button class="wide" data-action="link" data-key="go">Expo Go for iPhone</button>
+          <div class="row equal"><button data-action="expo" data-key="login">Sign in</button><button data-action="expo" data-key="go">Start</button></div>
+          <button class="wide" data-action="expo" data-key="web">Start Expo Web</button>
+          <button class="wide" data-action="expo" data-key="check">Run Expo Doctor</button>
+        </div>
+        <div id="devPanel" hidden>
+          <hr>
+          <div class="overline">Local server</div>
+          <p>Enter the URL from your terminal. The server controls phone access and live reload.</p>
+          <button class="wide" data-action="address">Change URL</button>
+        </div>
+        <div id="otherActions">
+          <button class="link wide" data-action="tasks" data-icon="play">VS Code tasks</button>
+          <p class="hint" id="webHint">Chromium uses the selected size in CSS pixels. Check gestures, keyboard and safe areas on a real phone.</p>
+        </div>
+      </aside>
+    </section>
+    <section class="view" id="compare" hidden></section>
+    <section class="view page" id="devices" hidden>
+      <div id="deviceDashboard" class="inner"></div>
+    </section>
+    <section class="view page" id="projects" hidden>
+      <div class="inner">
+        <div class="overline">Mobile apps</div>
+        <h1>Choose a framework</h1>
+        <p>Explore a working example, configure your tools or open an existing project. You can edit code before installing an SDK.</p>
+        <div class="cards platforms" id="platforms"></div>
+        <h2 class="subhead">In this workspace</h2>
+        <div id="recent"></div>
+        <h2 class="subhead">More options</h2>
+        <div class="cards">
+          <article>
+            <span class="symbol" data-icon="code"></span>
+            <h2>Mobile web</h2>
+            <p>HTML, CSS and JavaScript with live reload and QR sharing to Safari. No extra setup required.</p>
+            <button class="primary" data-action="new" data-key="blank">New blank project</button>
+            <button data-action="new" data-key="starter">Copy Trails</button>
+            <button data-action="attach" data-key="web">Open folder with index.html</button>
+          </article>
+          <article>
+            <span class="symbol blue" data-icon="phone"></span>
+            <h2>React Native · Expo</h2>
+            <p>Build for iOS and Android. After creation, use Open Expo to select the new folder and test with Expo Go.</p>
+            <button data-action="new" data-key="expo" class="node-required">Create with Expo CLI</button>
+            <button data-action="attach" data-key="expo">Open Expo</button>
+            <button data-tab="tools" class="node-missing">Add Node.js</button>
+          </article>
+          <article>
+            <span class="symbol lilac" data-icon="terminal"></span>
+            <h2>Custom server</h2>
+            <p>Use Vite, Flutter Web or another web project. Start the server and enter the localhost URL.</p>
+            <button data-action="terminal">Terminal</button>
+            <button data-action="attach" data-key="local">Connect URL</button>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="view page" id="setup" hidden>
+      <div class="inner">
+        <div class="overline" id="hostSystem"></div>
+        <div class="panel-top"><h1>Setup assistant</h1><button data-action="refresh" data-icon="refresh">Refresh</button></div>
+        <div class="filters" id="setupTabs"></div>
+        <div class="setup-intro"><div id="planBadge" class="symbol"></div>
+          <div><h2 id="planTitle"></h2><p id="planNote"></p></div>
+        </div>
+        <div id="healthPanel"></div>
+        <div class="setup-grid">
+          <div>
+            <div class="row wrap presets" id="presets">
+              <button data-preset="recommended">Recommended</button>
+              <button data-preset="minimal">Build only</button>
+              <button data-preset="none">Clear selection</button>
+            </div>
+            <div class="review">
+              <span id="summary" aria-live="polite"></span>
+              <button class="primary" id="review">Review selection</button>
+            </div>
+            <div id="checklist"></div>
+          </div>
+          <div class="plan-side">
+            <article>
+              <h2>Next steps</h2>
+              <div id="planActions"></div>
+            </article>
+            <article id="pathCard">
+              <h2>SDK paths</h2>
+              <p>These paths only affect Mobile Workbench tasks and terminals. Refresh after changing tools.</p>
+              <div id="sdkPaths"></div>
+            </article>
+            <article>
+              <h2>Permission first</h2>
+              <p>Review commands, extensions and links before continuing. Some tools require a restart or a separate license agreement.</p>
+              <p>AI is optional. Sign in through the provider’s extension and review its access to your code.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="view page" id="tools" hidden>
+      <div class="inner">
+        <div class="overline">Environment setup</div>
+        <div class="panel-top"><h1>Tools</h1><button data-action="refresh" data-icon="refresh">Refresh</button></div>
+        <p>Choose languages and tools. Detection checks for programs and extensions. Check versions and system images separately.</p>
+        <div class="filters" id="filters"></div>
+        <p id="kitHint" hidden>Choose a library starter kit or pick individual packages for the active project.</p>
+        <div class="row wrap library" id="packages">
+          <button data-action="dependencies" data-icon="grid">Manage dependencies</button>
+          <button data-action="runtime" data-key="packages">Check packages</button>
+        </div>
+        <div id="libraryGallery"></div>
+        <div class="cards" id="catalog"></div>
+        <div class="row wrap">
+          <button data-action="market" data-icon="external">VS Code Marketplace</button>
+          <button data-action="link" data-key="flutter">Flutter SDK setup</button>
+        </div>
+      </div>
+    </section>
+    <section class="view page" id="release" hidden>
+      <div class="inner">
+        <div class="overline">Distribution</div>
+        <h1>Build and release</h1>
+        <p id="releaseTitle"></p>
+        <div id="nativeRelease"></div>
+        <div id="releaseManager"></div>
+        <article class="release" id="staticRelease">
+          <h2>Web app on a permanent URL</h2>
+          <p>Export public files to a new folder. Review the content and upload it with Cloudflare Pages Direct Upload or another HTTPS host.</p>
+          <div class="row wrap">
+            <button class="primary" data-action="export">Export folder</button>
+            <button data-action="link" data-key="pages">Cloudflare Pages ↗</button>
+            <button data-action="link" data-key="upload">Guide ↗</button>
+          </div>
+          <p>The export stays local. In Safari you can add the permanent URL to your Home Screen.</p>
+        </article>
+        <article class="release" id="expoRelease">
+          <h2>Expo · iOS and Android</h2>
+          <p>Check your account, app IDs and signing. Cloud builds send code to Expo and consume quota. TestFlight and App Store distribution generally require Apple Developer Program membership at USD 99 per year.</p>
+          <div id="eas">
+            <div class="row wrap"><button data-action="expo" data-key="login">Sign in</button><button data-action="expo" data-key="configure">Configure EAS</button></div>
+            <div class="row wrap"><button data-action="expo" data-key="ios">Build for iOS</button><button data-action="expo" data-key="submit">Upload to App Store Connect</button></div>
+            <div class="row wrap"><button data-action="expo" data-key="android">Build for Android</button><button data-action="expo" data-key="play">Upload to Google Play</button></div>
+            <p>Uploading and publishing are separate steps. Upload the first Android release manually through Play Console.</p>
+          </div>
+          <div class="row wrap"><button id="chooseExpo" data-tab="projects">Choose Expo project</button><button data-action="link" data-key="ios">Expo Submit ↗</button><button data-action="link" data-key="apple">Apple ↗</button></div>
+        </article>
+        <article class="release" id="localRelease">
+          <h2>Custom build</h2>
+          <p>Run your build task. For a static site, open the output folder with index.html in Projects and export it.</p>
+          <button data-action="tasks">VS Code tasks</button>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

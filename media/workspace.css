@@ -1,0 +1,40 @@
+.studio { position:relative; }
+#benchPanel {
+  position:absolute; z-index:4; inset:auto 10px 57px auto; width:min(390px,calc(100% - 20px));
+  max-height:calc(100% - 72px); overflow:auto; background:var(--panel); border:1px solid var(--glint);
+  border-radius:16px; padding:16px; box-shadow:0 12px 48px #0005;
+  display:grid; gap:12px; font-size:12px;
+}
+#benchPanel button,.compare-actions button { min-height:30px; padding:6px 10px; font-size:12px; }
+#benchPanel .row { gap:6px; }
+#benchPanel input { margin:0; accent-color:var(--green); min-height:16px; }
+#benchPanel .bench-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+#benchPanel .bench-modes button,.bench-issue { display:grid; justify-content:start; text-align:left; gap:3px; white-space:normal; overflow-wrap:anywhere; }
+#benchPanel .bench-modes button { font-weight:650; color:var(--green); padding:10px 7px; }
+#benchPanel small { color:var(--muted); font-weight:400; font-size:11px; }
+#benchOpen[aria-expanded=true] { background:var(--tint); color:var(--green); }
+#scopeRow { font-size:12px; color:var(--muted); line-height:1.45; }
+#compare { display:flex; flex-direction:column; padding:16px; gap:14px; }
+.compare-actions { gap:9px; }
+.compare-actions > div { margin-right:auto; }
+.compare-actions h2 { margin:0 0 3px; }
+.compare-grid { display:flex; gap:12px; flex:1; min-height:0; overflow-x:auto; }
+.compare-device {
+  flex:1 0 215px; display:flex; flex-direction:column; align-items:center;
+  min-width:0; padding:12px 4px; background:var(--panel);
+  border-radius:14px; border:1px solid var(--edge);
+}
+.compare-device select { min-width:0; width:calc(100% - 16px); max-width:295px; text-overflow:ellipsis; }
+.compare-device small { font:12px var(--mono); color:var(--muted); }
+.compare-screen { flex:1; display:grid; place-items:center; width:100%; min-height:0; overflow:hidden; }
+.compare-shell { position:relative; }
+.compare-frame { position:absolute; top:0; left:0; box-sizing:content-box; transform-origin:top left; }
+.compare-frame .hw-viewport > :is(iframe, .mw-native) { border-radius:0; }
+@media (max-width:530px) {
+  #compare { padding:9px; }
+  .compare-device { flex-basis:185px; }
+  .rail { gap:1px; }
+  .rail button { padding:5px 7px; }
+}
+@media (max-height:520px) { #benchPanel { bottom:7px; max-height:calc(100% - 14px); } }
+@media (max-width:355px) { #benchPanel .bench-modes { grid-template-columns:1fr 1fr; } }

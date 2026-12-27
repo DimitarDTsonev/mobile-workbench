@@ -1,0 +1,80 @@
+/* Device delivery shares Studio's theme, with compact controls for a split editor. */
+#devices .inner { max-width:1100px; padding:clamp(16px,3vw,34px); font-size:13px; overflow-wrap:anywhere; }
+.d-head,.d-actions,.d-toggle { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.d-head { justify-content:space-between; margin-bottom:16px; }
+.d-head h1 { margin:5px 0 0; }
+.d-head .overline { color:var(--green); white-space:normal; }
+.d-toggle { gap:3px; border:1px solid var(--edge); padding:4px; background:var(--panel); border-radius:13px; }
+.d-toggle button { background:transparent; color:var(--muted); border-color:transparent; }
+.d-toggle i { display:block; height:18px; width:11px; border:1.6px solid currentColor; border-radius:3px; }
+.d-toggle i::before { content:""; display:block; margin:1px auto; width:5px; height:2px; border-radius:5px; background:currentColor; }
+.d-toggle button:last-child i { border-radius:2px; }
+.d-toggle button:last-child i::before { width:2px; }
+.d-toggle button[aria-pressed=true] { border-color:var(--glint); color:var(--green); background:var(--tint); }
+.d-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:16px; align-items:start; }
+.d-card,.d-column { min-width:0; display:grid; gap:14px; grid-template-columns:minmax(0,1fr); }
+.d-card { gap:10px; padding:clamp(14px,2vw,22px); border-radius:15px; background:var(--panel); border:1px solid var(--edge); }
+.d-actions { gap:7px; }
+.d-card button { font-size:12px; min-height:32px; padding:7px 11px; }
+.d-card code { display:block; font:12px/1.5 var(--mono); white-space:normal; overflow-wrap:anywhere; }
+.d-card ol { margin:0; padding-inline-start:20px; color:var(--muted); line-height:1.5; }
+.d-card li { padding:0 0 6px 3px; }
+.d-card li::marker { color:var(--green); font-weight:600; }
+.d-good { color:var(--ok); font-weight:600; }
+.d-live { position:relative; isolation:isolate; overflow:hidden; padding-right:130px; background:linear-gradient(112deg,var(--panel),var(--tint)); border-color:var(--glint); }
+.d-waves { width:160px; height:160px; position:absolute; top:50%; right:-20px; transform:translateY(-50%); display:grid; place-items:center; pointer-events:none; z-index:-1; }
+.d-waves::before,.d-waves::after,.d-waves i { content:""; grid-area:1/1; border-radius:100%; width:118px; height:118px; border:1px solid var(--glint); }
+.d-waves::after { width:88px; height:88px; background:var(--tint); }
+.d-waves i { width:42px; height:78px; border-radius:12px; transform:rotate(12deg); border:2px solid var(--green); background:var(--surface); display:grid; justify-items:center; align-items:center; box-shadow:0 8px 34px var(--halo); }
+.d-waves i::before { content:""; width:14px; height:4px; margin-top:5px; align-self:start; background:var(--green); border-radius:6px; }
+.d-waves i::after { content:""; width:12px; height:10px; margin-bottom:19px; background:var(--ok); clip-path:polygon(0 0,100% 0,50% 100%); box-shadow:0 0 0 7px var(--tint); transform:rotate(-90deg); }
+.d-step,.d-device { display:grid; gap:10px; padding-top:13px; border-top:1px solid var(--edge); }
+.d-step { grid-template-columns:26px minmax(0,1fr); }
+.d-step > span { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; font:600 12px var(--mono); background:var(--raised); border:1px solid var(--edge); color:var(--muted); }
+.d-step.done > span { color:var(--ok); border-color:currentColor; }
+.d-step.current > span { color:var(--green); background:var(--tint); border-color:var(--glint); }
+.d-step > div,.transfer > div { display:grid; gap:8px; min-width:0; }
+.d-step strong { line-height:24px; }
+.transfer { margin-bottom:16px; background:linear-gradient(125deg,var(--tint),var(--panel)); border-color:var(--glint); grid-template-columns:180px minmax(0,1fr); gap:22px; align-items:center; }
+.transfer img { width:100%; max-width:200px; border:7px solid #fff; border-radius:13px; image-rendering:pixelated; }
+@media (max-width:960px) { nav button { padding:0 6px; gap:5px; } .brand span { display:none; } }
+@media (max-width:820px) { nav svg { display:none; } nav button { padding-inline:6px; } }
+@media (max-width:760px) {
+  .d-grid { grid-template-columns:minmax(0,1fr); }
+  #devices .inner { padding-inline:13px; }
+  nav button { flex:1; padding-inline:6px; font-size:0; gap:0; }
+  nav svg { display:block; width:18px; height:18px; }
+  nav { flex:1; }
+}
+@media (max-width:530px) {
+  .transfer { grid-template-columns:minmax(0,1fr); justify-items:center; gap:13px; }
+  .d-head { gap:12px; }
+  .d-toggle { width:100%; }
+  .d-toggle button { flex:1; }
+  .d-live { padding-right:14px; }
+  .d-waves { display:none; }
+}
+@media (max-width:440px) { nav button { padding-inline:2px; } }
+
+.d-home { border-color:var(--glint); background:linear-gradient(120deg,var(--tint),var(--panel) 80%); gap:13px; }
+.d-home-summary { display:grid; grid-template-columns:80px minmax(0,1fr); align-items:center; gap:14px; }
+.d-home-summary h2 { margin-bottom:5px; }
+.d-app-tile { display:grid; justify-items:center; gap:5px; min-width:0; }
+.d-app-tile img { width:62px; height:62px; border-radius:23%; background:#151722; box-shadow:0 6px 18px #13112729; }
+.d-app-tile span { font-size:12px; font-weight:550; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.d-home small { font-size:12px; }
+.d-card .d-instructions { color:var(--text); }
+@media (max-width:380px) {
+  .d-home-summary { grid-template-columns:64px minmax(0,1fr); gap:10px; }
+  .d-app-tile img { width:54px; height:54px; }
+}
+
+.d-live-log,.d-check-progress { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.d-live-log { background:var(--panel); border:1px solid var(--glint); border-radius:12px; padding:14px; margin-bottom:14px; flex-wrap:wrap; }
+.d-live-log > div { min-width:0; }
+.d-check { border-color:var(--glint); }
+.d-check-progress progress { min-width:0; flex:1; height:8px; accent-color:var(--green); }
+.d-history { border-top:1px solid var(--edge); padding-top:10px; }
+.d-history summary { cursor:pointer; font-weight:550; color:var(--green); }
+.d-history-entry { padding:9px 0; font-size:12px; }
+.d-history-entry + .d-history-entry { border-top:1px solid var(--edge); }

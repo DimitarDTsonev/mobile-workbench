@@ -1,0 +1,176 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        101000000000000000000001 = {
+            isa = PBXBuildFile;
+            fileRef = 102000000000000000000001;
+        };
+        101000000000000000000002 = {
+            isa = PBXBuildFile;
+            fileRef = 102000000000000000000002;
+        };
+        102000000000000000000001 = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = FocusApp.swift;
+            sourceTree = "<group>";
+        };
+        102000000000000000000002 = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = ContentView.swift;
+            sourceTree = "<group>";
+        };
+        102000000000000000000003 = {
+            isa = PBXFileReference;
+            explicitFileType = wrapper.application;
+            includeInIndex = 0;
+            path = Focus.app;
+            sourceTree = BUILT_PRODUCTS_DIR;
+        };
+        103000000000000000000001 = {
+            isa = PBXGroup;
+            children = (103000000000000000000002, 103000000000000000000003);
+            sourceTree = "<group>";
+        };
+        103000000000000000000002 = {
+            isa = PBXGroup;
+            children = (102000000000000000000001, 102000000000000000000002);
+            path = Focus;
+            sourceTree = "<group>";
+        };
+        103000000000000000000003 = {
+            isa = PBXGroup;
+            children = (102000000000000000000003);
+            name = Products;
+            sourceTree = "<group>";
+        };
+        104000000000000000000001 = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (101000000000000000000001, 101000000000000000000002);
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        104000000000000000000002 = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = ();
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        104000000000000000000003 = {
+            isa = PBXResourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = ();
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        105000000000000000000001 = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 108000000000000000000002;
+            buildPhases = (104000000000000000000001, 104000000000000000000002, 104000000000000000000003);
+            buildRules = ();
+            dependencies = ();
+            name = Focus;
+            productName = Focus;
+            productReference = 102000000000000000000003;
+            productType = "com.apple.product-type.application";
+        };
+        106000000000000000000001 = {
+            isa = PBXProject;
+            attributes = {
+                BuildIndependentTargetsInParallel = 1;
+                LastSwiftUpdateCheck = 1500;
+                LastUpgradeCheck = 1500;
+            };
+            buildConfigurationList = 108000000000000000000001;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = bg;
+            hasScannedForEncodings = 0;
+            knownRegions = (bg, Base);
+            mainGroup = 103000000000000000000001;
+            productRefGroup = 103000000000000000000003;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (105000000000000000000001);
+        };
+        107000000000000000000001 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CLANG_ENABLE_MODULES = YES;
+                DEBUG_INFORMATION_FORMAT = dwarf;
+                ENABLE_TESTABILITY = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+                ONLY_ACTIVE_ARCH = YES;
+                SDKROOT = iphoneos;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+            };
+            name = Debug;
+        };
+        107000000000000000000002 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CLANG_ENABLE_MODULES = YES;
+                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+                IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+                SDKROOT = iphoneos;
+                SWIFT_COMPILATION_MODE = wholemodule;
+                VALIDATE_PRODUCT = YES;
+            };
+            name = Release;
+        };
+        107000000000000000000003 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                ENABLE_PREVIEWS = YES;
+                GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_KEY_CFBundleDisplayName = "Focus";
+                INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+                INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = dev.workbench.app-focus;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Debug;
+        };
+        107000000000000000000004 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                ENABLE_PREVIEWS = YES;
+                GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_KEY_CFBundleDisplayName = "Focus";
+                INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+                INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = dev.workbench.app-focus;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Release;
+        };
+        108000000000000000000001 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (107000000000000000000001, 107000000000000000000002);
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        108000000000000000000002 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (107000000000000000000003, 107000000000000000000004);
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+    };
+    rootObject = 106000000000000000000001;
+}

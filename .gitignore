@@ -1,0 +1,22 @@
+.work/
+debug.log
+dist/
+node_modules/
+*.vsix
+.vscode/settings.json
+*.mobileconfig
+.env
+.env.*
+*.p12
+*.p8
+*.mobileprovision
+*.jks
+*.keystore
+*.ipa
+*.apk
+
+# Local example copies and personal projects
+/my-app/
+/my-swiftui/
+/focus-swiftui/
+/focus-flutter/

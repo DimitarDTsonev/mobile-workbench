@@ -1,0 +1,133 @@
+name: iPhone device package
+run-name: iPhone · ${{ inputs.framework }} · unsigned · ${{ github.ref_name }}
+on:
+  workflow_dispatch:
+    inputs:
+      framework:
+        description: Framework in the repository root
+        type: choice
+        options:
+          - swiftui
+          - flutter
+        default: swiftui
+        required: true
+      scheme:
+        description: Shared Xcode scheme for SwiftUI
+        type: string
+        default: Focus
+      container:
+        description: Optional .xcodeproj or .xcworkspace name for SwiftUI
+        type: string
+      expected_sha:
+        description: Optional expected branch commit
+        type: string
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check revision
+        shell: bash
+        env:
+          EXPECTED: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$EXPECTED" && "$GITHUB_SHA" != "$EXPECTED" ]]; then
+            echo "Branch changed. Check the revision and start another build."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile SwiftUI for a physical iPhone
+        if: inputs.framework == 'swiftui'
+        shell: bash
+        env:
+          SCHEME: ${{ inputs.scheme }}
+          CONTAINER: ${{ inputs.container }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          if [[ -z "$CONTAINER" ]]; then
+            candidates=(*.xcworkspace)
+            if (( ${#candidates[@]} == 0 )); then candidates=(*.xcodeproj); fi
+            if (( ${#candidates[@]} != 1 )); then
+              echo "Specify one project or workspace at the repository root."
+              exit 1
+            fi
+            CONTAINER=${candidates[0]}
+          fi
+          [[ -d "$CONTAINER" && ! -L "$CONTAINER" && "$CONTAINER" != */* ]]
+          [[ -n "$SCHEME" && "$SCHEME" != -* && "$SCHEME" != */* && "$SCHEME" != *=* ]]
+          case "$CONTAINER" in
+            *.xcodeproj) option=-project ;;
+            *.xcworkspace) option=-workspace ;;
+            *) exit 1 ;;
+          esac
+          xcodebuild "$option" "$GITHUB_WORKSPACE/$CONTAINER" -scheme "$SCHEME" \
+            -configuration Release -destination 'generic/platform=iOS' -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+      - name: Compile Flutter for a physical iPhone
+        if: inputs.framework == 'flutter'
+        shell: bash
+        env:
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          test -f pubspec.yaml
+          test -f lib/main.dart
+          git clone --quiet --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          flutter="$RUNNER_TEMP/flutter/bin/flutter"
+          "$flutter" --version
+          if [[ ! -e ios ]]; then
+            # Scaffold outside the checkout. Preserve the app's Dart code and manifest.
+            project=$(ruby -ryaml -e 'puts YAML.safe_load(File.read("pubspec.yaml")).fetch("name")')
+            [[ "$project" =~ ^[a-z][a-z0-9_]*$ ]]
+            "$flutter" create --platforms=ios --no-pub --project-name="$project" "$RUNNER_TEMP/scaffold"
+            cp -R "$RUNNER_TEMP/scaffold/ios" ios
+          fi
+          "$flutter" pub get
+          "$flutter" build ios --release --no-codesign --no-pub
+      - name: Package the unsigned app
+        shell: bash
+        env:
+          FRAMEWORK: ${{ inputs.framework }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          case "$FRAMEWORK" in
+            swiftui) apps=("$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/"*.app) ;;
+            flutter) apps=("$GITHUB_WORKSPACE/build/ios/iphoneos/"*.app) ;;
+            *) exit 1 ;;
+          esac
+          if (( ${#apps[@]} != 1 )); then
+            echo "Expected exactly one app in the device build output."
+            exit 1
+          fi
+          app="${apps[0]}"
+          test -d "$app"
+          plist="$app/Info.plist"
+          platform=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$plist")
+          [[ "$platform" == iPhoneOS ]]
+          binary=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$plist")
+          [[ -n "$binary" && "$binary" != */* ]]
+          xcrun lipo "$app/$binary" -verify_arch arm64
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          ditto "$app" "$RUNNER_TEMP/ipa/Payload/$(basename "$app")"
+          cd "$RUNNER_TEMP/ipa"
+          /usr/bin/zip -qry "$RUNNER_TEMP/MobileWorkbench-unsigned.ipa" Payload
+          /usr/bin/unzip -tq "$RUNNER_TEMP/MobileWorkbench-unsigned.ipa"
+          echo "Unsigned iPhone package. Sign it separately before installation." >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the unsigned IPA for three days
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MobileWorkbench-unsigned.ipa
+          path: ${{ runner.temp }}/MobileWorkbench-unsigned.ipa
+          archive: false
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 3

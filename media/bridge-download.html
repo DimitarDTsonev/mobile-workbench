@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Mobile Workbench · {{download}}</title>
+  <link rel="stylesheet" href="bridge.css">
+</head>
+<body class="download">
+  <main>
+    <div class="brand">Mobile Workbench</div>
+    <h1>{{heading}}</h1>
+    <div class="file">
+      <span class="format">{{format}}</span>
+      <div>
+        <strong>{{name}}</strong>
+        <small>{{size}}</small>
+      </div>
+    </div>
+    <p>{{details}}</p>
+    <a href="./download{{extension}}" download="{{name}}">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12M6 9l6 6 6-6M4 16v4h16v-4"/>
+      </svg>
+      {{download}}
+    </a>
+    <small>{{note}}</small>
+  </main>
+</body>
+</html>
