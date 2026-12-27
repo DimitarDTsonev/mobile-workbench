@@ -1,0 +1,142 @@
+name: Mobile Workbench verification
+on:
+  workflow_dispatch:
+    inputs:
+      desktop:
+        description: Download Microsoft VS Code and run Windows desktop and Edge tests
+        type: boolean
+        default: false
+      compose:
+        description: Download SDK dependencies and build a Compose debug APK on Linux
+        type: boolean
+        default: false
+      flutter:
+        description: Download Flutter and SDK dependencies and build a Flutter debug APK on Linux
+        type: boolean
+        default: false
+      swiftui:
+        description: Build and launch the SwiftUI sample in a hosted macOS simulator
+        type: boolean
+        default: false
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Node 22 on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Validate fresh demo and blank projects
+        run: node scripts/ci.js verify
+      - name: Run unit tests
+        run: node --test "test/*.test.js" scripts/ci.test.js
+      - name: Package the offline test VSIX
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/package.ps1
+      - name: Test a temporary Windows VS Code profile and Edge
+        if: runner.os == 'Windows' && inputs.desktop
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'workbench-code.zip'
+          $target = Join-Path $env:RUNNER_TEMP 'workbench-code'
+          Invoke-WebRequest -Uri 'https://update.code.visualstudio.com/latest/win32-x64-archive/stable' -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $target
+          $env:MOBILE_WORKBENCH_CODE = Join-Path $target 'Code.exe'
+          $signature = Get-AuthenticodeSignature -LiteralPath $env:MOBILE_WORKBENCH_CODE
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation,') {
+            throw 'Unexpected VS Code publisher'
+          }
+          $pkg = Get-Content -Raw -LiteralPath package.json | ConvertFrom-Json
+          node ./scripts/check-vscode.js "./dist/local/$($pkg.name)-$($pkg.version).vsix"
+          if ($LASTEXITCODE -ne 0) { throw 'VS Code desktop check failed' }
+          $env:MOBILE_BRIDGE_BROWSER = Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'
+          if (!(Test-Path -LiteralPath $env:MOBILE_BRIDGE_BROWSER -PathType Leaf)) { throw 'Edge is missing' }
+          node --test test/phone-bridge.browser.test.js
+          if ($LASTEXITCODE -ne 0) { throw 'Edge check failed' }
+
+  android:
+    name: Android sample on Linux
+    needs: checks
+    if: inputs.compose || inputs.flutter
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Prepare JDK and Android SDK using existing runner licenses
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x "$JAVA_HOME_17_X64/bin/javac"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager"
+          JAVA_HOME="$JAVA_HOME_17_X64" "$sdkmanager" --install "platforms;android-36" "platform-tools" </dev/null
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+      - name: Test Compose, build and verify debug APK
+        if: inputs.compose
+        env:
+          MW_APPROVED_NATIVE: compose
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;35.0.0" </dev/null
+          node scripts/ci.js compose
+      - name: Prepare Flutter 3.50.4
+        if: inputs.flutter
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" </dev/null
+          git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/workbench-flutter"
+          test "$(git -C "$RUNNER_TEMP/workbench-flutter" rev-parse HEAD)" = "fd84ba6db81a704a5cc59ea539c3ecc244c930b3"
+          echo "$RUNNER_TEMP/workbench-flutter/bin" >> "$GITHUB_PATH"
+      - name: Test Flutter, build and verify debug APK
+        if: inputs.flutter
+        env:
+          MW_APPROVED_NATIVE: flutter
+          FLUTTER_SUPPRESS_ANALYTICS: 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter --version
+          node scripts/ci.js flutter
+
+  ios:
+    name: SwiftUI simulator on macOS
+    needs: checks
+    if: inputs.swiftui
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Build, install, launch, capture a screen and close the simulator
+        env:
+          MW_APPROVED_NATIVE: swiftui
+        run: node scripts/ci.js swiftui
